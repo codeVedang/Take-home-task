@@ -7,6 +7,16 @@ const app = express();
 
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Product Catalog API is running',
+    endpoints: {
+      products: '/products',
+      categories: '/categories',
+    },
+  });
+});
+
 app.use('/products', productRoutes);
 app.use('/categories', categoryRoutes);
 
